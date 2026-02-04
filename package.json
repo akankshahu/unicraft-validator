@@ -1,0 +1,19 @@
+{
+  "name": "unicraft-validator",
+  "version": "1.0.0",
+  "description": "Full Stack solution for Unicraft Tech",
+  "scripts": {
+    "postinstall": "cd client && npm install && cd ../server && npm install",
+    "dev": "concurrently \"npm run dev --workspace=server\" \"npm run dev --workspace=client\"",
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm run dev",
+    "docker:up": "docker-compose up --build"
+  },
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

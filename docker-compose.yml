@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  server:
+    build: 
+      context: ./server
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./server/src:/app/src
+    command: npm run dev
+    # In production, use: npm start
+
+  client:
+    build:
+      context: ./client
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./client/src:/app/src
+    command: npm run dev
+    # In production, this would be served by nginx
